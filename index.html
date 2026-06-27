@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Detail by Dom — Premium Auto Detailing | North Fort Worth</title>
+<meta name="description" content="Detail by Dom — premium auto detailing serving North Fort Worth and surrounding areas. Interior, exterior, paint correction, ceramic coating, and other cleaning services. Fast quotes — call 817-422-6416." />
+<link rel="icon" type="image/png" href="logo.png" />
+<style>
+  :root{
+    --bg:#000;
+    --panel:#0b0b0b;
+    --panel-2:#111;
+    --green:#7CC142;
+    --blue:#2E7AFF;
+    --text:#f5f5f5;
+    --muted:#bdbdbd;
+    --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .nav-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:0.5px}
+  .nav-brand img{height:44px;width:44px;object-fit:contain}
+  .nav-brand span{font-size:1.05rem}
+  .nav-brand span b{color:var(--green)}
+  .nav-links{display:flex;gap:28px;font-size:0.95rem}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--green)}
+  .nav-cta{
+    background:var(--green);color:#000;font-weight:700;
+    padding:10px 18px;border-radius:8px;font-size:0.9rem;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,193,66,0.35)}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:80px 24px 100px;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(124,193,66,0.18), transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(46,122,255,0.20), transparent 60%),
+      #000;
+  }
+  .hero-logo{
+    width:min(360px,70vw);
+    margin:0 auto 28px;
+    filter:drop-shadow(0 10px 40px rgba(46,122,255,0.35));
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,5.5vw,4rem);
+    font-weight:900;letter-spacing:-0.01em;line-height:1;
+    margin-bottom:18px;text-transform:uppercase;
+  }
+  .hero h1 .accent-green{color:var(--green)}
+  .hero h1 .accent-blue{color:var(--blue)}
+  .hero p{
+    color:var(--muted);font-size:1.15rem;
+    max-width:620px;margin:0 auto 30px;
+  }
+  .hero-features{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    max-width:780px;margin:0 auto 36px;
+  }
+  @media (max-width:760px){
+    .hero-features{grid-template-columns:repeat(2,1fr);max-width:420px}
+  }
+  .feature{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:14px 8px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    font-size:0.78rem;font-weight:700;letter-spacing:0.06em;
+    text-transform:uppercase;text-align:center;color:#fff;
+  }
+  .feature-icon{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg, rgba(124,193,66,0.25), rgba(46,122,255,0.25));
+    border:1px solid rgba(124,193,66,0.3);
+    color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+  .hero-cta-badge{
+    display:inline-block;font-size:0.78rem;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;color:var(--green);
+    padding:6px 12px;border:1px dashed rgba(124,193,66,0.4);border-radius:6px;
+  }
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:10px;
+    font-weight:700;font-size:1rem;letter-spacing:0.5px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+    cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--green);color:#000}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,193,66,0.4)}
+  .btn-secondary{background:transparent;color:#fff;border:2px solid var(--blue)}
+  .btn-secondary:hover{background:var(--blue);transform:translateY(-2px)}
+
+  /* SECTIONS */
+  section{padding:80px 24px}
+  .container{max-width:1200px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:50px}
+  .section-head h2{
+    font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;
+    font-weight:800;letter-spacing:1px;margin-bottom:12px;
+  }
+  .section-head h2 .bar{
+    display:inline-block;width:60px;height:4px;background:var(--green);
+    vertical-align:middle;margin:0 14px;border-radius:2px;
+  }
+  .section-head p{color:var(--muted);max-width:600px;margin:0 auto}
+
+  /* SERVICES */
+  .services{background:var(--panel)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+  @media (max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel-2);border:1px solid var(--border);
+    border-radius:14px;padding:32px 26px;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+    background:linear-gradient(90deg,var(--green),var(--blue));
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 12px 30px rgba(0,0,0,0.5)}
+  .card:hover::before{transform:scaleX(1)}
+  .card h3{font-size:1.3rem;margin-bottom:10px;color:#fff}
+  .card .price{
+    display:inline-block;font-weight:800;color:var(--green);
+    font-size:1.4rem;margin-bottom:14px;
+  }
+  .card ul{list-style:none;color:var(--muted);font-size:0.95rem}
+  .card ul li{padding:6px 0;padding-left:22px;position:relative}
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:14px;
+    width:8px;height:8px;border-radius:50%;background:var(--blue);
+  }
+
+  /* ABOUT */
+  .about{background:#000}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about-grid img{
+    border-radius:16px;
+    border:2px solid var(--border);
+    background:radial-gradient(circle,rgba(124,193,66,0.1),transparent);
+    padding:20px;
+  }
+  .about h2{
+    font-size:clamp(1.8rem,4vw,2.4rem);
+    text-transform:uppercase;font-weight:800;margin-bottom:18px;
+  }
+  .about h2 .accent-green{color:var(--green)}
+  .about p{color:var(--muted);margin-bottom:16px}
+  @media (max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+  /* CONTACT */
+  .contact{
+    background:var(--panel);
+    background-image:
+      radial-gradient(ellipse at top, rgba(46,122,255,0.10), transparent 60%);
+  }
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  @media (max-width:768px){.contact-grid{grid-template-columns:1fr}}
+  .contact-info h3{font-size:1.4rem;margin-bottom:20px;color:var(--green)}
+  .contact-info .row{
+    display:flex;align-items:center;gap:14px;margin-bottom:18px;
+    color:var(--muted);font-size:1rem;
+  }
+  .contact-info .row .icon{
+    width:42px;height:42px;border-radius:10px;
+    background:rgba(124,193,66,0.12);color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+  }
+  .contact-info .row a{color:var(--text);transition:color .2s}
+  .contact-info .row a:hover{color:var(--green)}
+
+  form{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:14px;padding:30px;
+  }
+  form label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+  form input, form select, form textarea{
+    width:100%;padding:12px 14px;margin-bottom:18px;
+    background:#000;border:1px solid var(--border);
+    border-radius:8px;color:var(--text);font-size:1rem;
+    font-family:inherit;transition:border-color .2s;
+  }
+  form input:focus, form select:focus, form textarea:focus{
+    outline:none;border-color:var(--green);
+  }
+  form textarea{min-height:110px;resize:vertical}
+  form button{width:100%}
+
+  /* FOOTER */
+  footer{
+    background:#000;border-top:1px solid var(--border);
+    padding:30px 24px;text-align:center;color:var(--muted);font-size:0.9rem;
+  }
+  footer .footer-brand{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-bottom:10px;color:#fff;font-weight:700;
+  }
+  footer .footer-brand img{height:32px;width:32px;object-fit:contain}
+
+  /* utility */
+  .glow-green{text-shadow:0 0 24px rgba(124,193,66,0.4)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <img src="logo.png" alt="Detail by Dom logo" />
+      <span>Detail by <b>Dom</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+18174226416" class="nav-cta">Call 817-422-6416</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="logo-transparent.png" alt="Detail by Dom" class="hero-logo" />
+  <div style="text-transform:uppercase;letter-spacing:0.18em;font-size:0.85rem;color:var(--green);font-weight:700;margin-bottom:14px">Premium Detailing That Turns Heads</div>
+  <h1>
+    Your Car<br>
+    Deserves <span class="accent-green">The Best.</span>
+  </h1>
+  <p>Mobile detailing serving North Fort Worth and surrounding areas. Cars, porches, trash cans, and more — fast quotes by phone.</p>
+
+  <div class="hero-features">
+    <div class="feature">
+      <div class="feature-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      Spotless Finish
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      Paint Protection
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      Long-Lasting Shine
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+      </div>
+      Premium Service
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#contact" class="btn btn-primary">Request a Quote</a>
+    <a href="tel:+18174226416" class="btn btn-secondary">Call 817-422-6416</a>
+  </div>
+  <div style="margin-top:18px"><span class="hero-cta-badge">Limited spots available</span></div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head">
+      <h2><span class="bar"></span>Services<span class="bar"></span></h2>
+      <p>Premium detailing for cars — plus other cleaning jobs around your home.<br>All work priced by quote. Call for a fast estimate.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Express Wash</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Hand wash &amp; dry</li>
+          <li>Wheel &amp; tire clean</li>
+          <li>Windows in &amp; out</li>
+          <li>Quick interior wipe-down</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Interior Detail</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Full vacuum (seats, mats, trunk)</li>
+          <li>Shampoo carpets &amp; upholstery</li>
+          <li>Leather clean &amp; condition</li>
+          <li>Dash, vents &amp; trim restored</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Exterior Detail</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Foam bath &amp; clay bar</li>
+          <li>Iron decon &amp; bug removal</li>
+          <li>Hand wax / sealant</li>
+          <li>Tire shine &amp; trim dressing</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Full Detail</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Complete interior package</li>
+          <li>Complete exterior package</li>
+          <li>Engine bay cleaning</li>
+          <li>Ceramic spray protection</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Ceramic Coating &amp; Paint Protection</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Long-term paint protection</li>
+          <li>Hydrophobic finish</li>
+          <li>UV &amp; chemical resistance</li>
+          <li>1, 3, or 5 year options</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Other Cleaning Services</h3>
+        <div class="price">Call for quote</div>
+        <ul>
+          <li>Porches &amp; patios</li>
+          <li>Trash cans (inside &amp; out)</li>
+          <li>Outdoor furniture</li>
+          <li>Other surfaces — just ask</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="work" class="services">
+  <div class="container">
+    <div class="section-head">
+      <h2><span class="bar"></span>See the Work<span class="bar"></span></h2>
+      <p>Recent jobs from Dom's Facebook page.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card" style="padding:0;overflow:hidden">
+        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F1K92x1CxV3%2F&show_text=false" style="width:100%;height:360px;border:none" allowfullscreen></iframe>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F17buAbDEqM%2F&show_text=false" style="width:100%;height:360px;border:none" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px">
+      <a href="https://www.facebook.com/profile.php?id=61589742844175" target="_blank" rel="noopener" class="btn btn-secondary">See more on Facebook &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="services" style="background:#000">
+  <div class="container">
+    <div class="section-head">
+      <h2><span class="bar"></span>Schedule Online<span class="bar"></span></h2>
+      <p>Online booking coming soon — for now, call or text to schedule.</p>
+    </div>
+
+    <!--
+      ONLINE BOOKING — placeholder.
+      Once Dom signs up at https://cal.com/signup and creates a "30min" event type,
+      remove this placeholder block and uncomment the iframe block below.
+      Replace USERNAME with his actual Cal.com handle.
+
+      <div style="max-width:900px;margin:0 auto;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;overflow:hidden;min-height:600px">
+        <iframe src="https://cal.com/USERNAME/30min?embed=true&theme=dark" style="width:100%;height:600px;border:none" allowfullscreen></iframe>
+      </div>
+    -->
+
+    <div style="max-width:680px;margin:0 auto;text-align:center;background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:50px 32px">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(124,193,66,0.3);background:rgba(124,193,66,0.08);border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:24px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(124,193,66,0.2)"></span>
+        Coming Soon
+      </div>
+      <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:12px;color:#fff">Online booking is on the way</h3>
+      <p style="color:var(--muted);font-size:1.05rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">In the meantime, the fastest way to lock in a slot is a quick call or text.</p>
+      <div class="hero-ctas">
+        <a href="tel:+18174226416" class="btn btn-primary">Call 817-422-6416</a>
+        <a href="sms:+18174226416" class="btn btn-secondary">Send a Text</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <img src="logo.png" alt="Detail by Dom" />
+      <div>
+        <h2>Why <span class="accent-green">Detail by Dom?</span></h2>
+        <p>Every job gets the same obsessive attention to detail — whether it's a daily driver, a weekend show car, or your back porch. Dom personally handles every job from start to finish.</p>
+        <p>No rushed work. No skipped steps. Just clean, sharp results you'll see the second you walk up.</p>
+        <p>Mobile service serving North Fort Worth and surrounding areas — Dom comes to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2><span class="bar"></span>Get In Touch<span class="bar"></span></h2>
+      <p>Call or text for the fastest quote — Dom answers personally.<br>Prefer to type? Send the form and he'll get back to you.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Contact Info</h3>
+
+        <div class="row">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Call or Text</div>
+            <a href="tel:+18174226416" style="font-size:1.1rem;font-weight:700">817-422-6416</a>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Service Area</div>
+            <span>Mobile — North Fort Worth &amp; surrounding</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Facebook DM</div>
+            <a href="https://www.facebook.com/profile.php?id=61589742844175" target="_blank" rel="noopener">@detailbydom</a>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Hours</div>
+            <span>Mon – Sat &nbsp;|&nbsp; 8am – 6pm</span>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleSubmit(event)">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose one…</option>
+          <option>Express Wash</option>
+          <option>Interior Detail</option>
+          <option>Exterior Detail</option>
+          <option>Full Detail</option>
+          <option>Ceramic Coating / Paint Protection</option>
+          <option>Other Cleaning (porch, trash cans, etc.)</option>
+          <option>Not Sure — Let's Talk</option>
+        </select>
+
+        <label for="message">Message / Vehicle Info</label>
+        <textarea id="message" name="message" placeholder="Year, make, model, condition, anything I should know…"></textarea>
+
+        <button type="submit" class="btn btn-primary">Request Quote</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <img src="logo.png" alt="" />
+    <span>Detail by Dom</span>
+  </div>
+  <div style="margin-bottom:8px">
+    <a href="tel:+18174226416" style="color:var(--green);font-weight:700">817-422-6416</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://www.facebook.com/profile.php?id=61589742844175" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <div>&copy; <span id="year"></span> Detail by Dom &nbsp;·&nbsp; Premium Auto Detailing &nbsp;·&nbsp; North Fort Worth, TX</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const f = e.target;
+    const name = f.name.value;
+    const phone = f.phone.value;
+    const service = f.service.value;
+    const message = f.message.value;
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nService: ${service}\n\n${message}`
+    );
+    window.location.href = `mailto:hello@detailbydom.com?subject=${encodeURIComponent('New Booking Request — ' + name)}&body=${body}`;
+  }
+</script>
+
+</body>
+</html>

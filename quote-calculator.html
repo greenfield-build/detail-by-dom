@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Quote Calculator — Detail by Dom (Internal)</title>
+<style>
+  /* ====================================================================
+     QUOTE CALCULATOR — DETAIL BY DOM (INTERNAL)
+     This page is for Dom's eyes only. Do NOT link to it from the main site.
+     URL: detailbydom.com/quote-calculator.html
+
+     EDIT YOUR PRICES below. All values are in USD.
+     Change anything in the PRICES object, save, push to GitHub — live in 30 sec.
+     ==================================================================== */
+
+  :root{
+    --bg:#0a0a0a;
+    --panel:#141414;
+    --panel-2:#1a1a1a;
+    --border:rgba(255,255,255,0.08);
+    --green:#7CC142;
+    --blue:#2E7AFF;
+    --text:#f5f5f5;
+    --muted:#a0a0a0;
+    --danger:#ef4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+    line-height:1.5;min-height:100vh;
+    padding:20px 16px;
+  }
+  .container{max-width:720px;margin:0 auto}
+
+  /* Password gate */
+  #gate{
+    position:fixed;inset:0;background:var(--bg);z-index:100;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  #gate.hidden{display:none}
+  #gate-box{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:36px 28px;max-width:380px;width:100%;
+    text-align:center;
+  }
+  #gate-box h2{font-size:1.3rem;margin-bottom:8px}
+  #gate-box p{color:var(--muted);font-size:0.9rem;margin-bottom:20px}
+  #gate-box input{
+    width:100%;padding:12px;border-radius:8px;
+    background:#000;border:1px solid var(--border);color:#fff;
+    font-size:1rem;margin-bottom:12px;font-family:inherit;
+  }
+  #gate-box button{
+    width:100%;padding:12px;border-radius:8px;border:none;
+    background:var(--green);color:#000;font-weight:700;font-size:1rem;cursor:pointer;
+  }
+  #gate-error{color:var(--danger);font-size:0.85rem;margin-bottom:10px;display:none}
+
+  /* Header */
+  header.head{
+    text-align:center;margin:14px 0 30px;
+  }
+  header.head .badge{
+    display:inline-block;font-size:0.7rem;font-weight:700;
+    letter-spacing:0.18em;text-transform:uppercase;color:var(--green);
+    padding:4px 12px;border:1px solid rgba(124,193,66,0.3);border-radius:999px;
+    background:rgba(124,193,66,0.08);margin-bottom:14px;
+  }
+  header.head h1{font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px}
+  header.head p{color:var(--muted);font-size:0.92rem}
+
+  /* Form */
+  .panel{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:24px 22px;margin-bottom:18px;
+  }
+  label{
+    display:block;font-size:0.76rem;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:8px;
+  }
+  select, input[type=number]{
+    width:100%;padding:13px;border-radius:8px;
+    background:#000;border:1px solid var(--border);color:#fff;
+    font-size:1rem;font-family:inherit;margin-bottom:18px;
+  }
+  select:focus,input:focus{outline:none;border-color:var(--green)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:480px){.row{grid-template-columns:1fr}}
+  .check-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    margin-bottom:6px;
+  }
+  @media(max-width:480px){.check-grid{grid-template-columns:1fr}}
+  .check{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border:1px solid var(--border);
+    border-radius:8px;background:#000;cursor:pointer;
+    font-size:0.92rem;transition:border-color .15s, background .15s;
+  }
+  .check:hover{border-color:var(--green)}
+  .check input{width:auto;margin:0}
+  .check input:checked + span{color:var(--green);font-weight:600}
+
+  /* Result */
+  .result{
+    background:linear-gradient(135deg, rgba(124,193,66,0.08), rgba(46,122,255,0.08));
+    border:1px solid rgba(124,193,66,0.3);
+    border-radius:14px;padding:28px 22px;margin-top:20px;
+  }
+  .result-label{
+    font-size:0.74rem;font-weight:700;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--green);margin-bottom:8px;
+  }
+  .result-amount{
+    font-size:2.4rem;font-weight:900;letter-spacing:-0.02em;
+    color:#fff;margin-bottom:6px;line-height:1;
+  }
+  .result-range{font-size:0.95rem;color:var(--muted);margin-bottom:18px}
+  .result-breakdown{
+    background:rgba(0,0,0,0.3);border-radius:8px;
+    padding:14px;font-size:0.85rem;color:var(--muted);
+  }
+  .result-breakdown .line{
+    display:flex;justify-content:space-between;padding:3px 0;
+  }
+  .result-breakdown .line span:last-child{color:#fff;font-weight:600}
+  .result-breakdown .total{
+    border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-weight:700;color:#fff;
+  }
+
+  .actions{
+    display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;
+  }
+  .actions button{
+    flex:1;padding:12px;border-radius:8px;border:none;
+    background:var(--green);color:#000;font-weight:700;font-size:0.95rem;
+    cursor:pointer;font-family:inherit;min-width:120px;
+  }
+  .actions button.secondary{background:transparent;color:#fff;border:1px solid var(--border)}
+  .actions button:hover{transform:translateY(-1px);transition:transform .15s}
+
+  .note{
+    font-size:0.82rem;color:var(--muted);margin-top:14px;text-align:center;
+  }
+  .footer-note{
+    text-align:center;color:var(--muted);font-size:0.8rem;
+    margin-top:30px;padding-top:20px;border-top:1px solid var(--border);
+  }
+
+  .toggle-group{display:none}
+  .toggle-group.active{display:block}
+
+  input[type=text], input[type=email], input[type=tel]{
+    width:100%;padding:13px;border-radius:8px;
+    background:#000;border:1px solid var(--border);color:#fff;
+    font-size:1rem;font-family:inherit;margin-bottom:18px;
+  }
+  input[type=text]:focus, input[type=email]:focus, input[type=tel]:focus{outline:none;border-color:var(--green)}
+
+  /* Settings overlay */
+  .settings-btn{
+    background:transparent;color:var(--muted);
+    border:1px solid var(--border);border-radius:8px;
+    padding:8px 14px;font-size:0.85rem;cursor:pointer;
+    font-family:inherit;display:inline-flex;align-items:center;gap:6px;
+    margin-top:14px;
+  }
+  .settings-btn:hover{color:#fff;border-color:var(--green)}
+
+  #settings-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.92);
+    z-index:90;overflow-y:auto;padding:20px 12px;
+    backdrop-filter:blur(4px);
+  }
+  #settings-overlay.hidden{display:none}
+  .settings-modal{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;max-width:720px;width:100%;margin:20px auto;
+    padding:24px 22px;
+  }
+  .settings-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:6px;
+  }
+  .settings-header h2{font-size:1.3rem;font-weight:800;letter-spacing:-0.02em}
+  .settings-close{
+    background:transparent;border:none;color:var(--muted);
+    font-size:1.8rem;cursor:pointer;padding:0 8px;line-height:1;
+  }
+  .settings-close:hover{color:#fff}
+  .settings-info{
+    background:rgba(46,122,255,0.08);border:1px solid rgba(46,122,255,0.2);
+    border-radius:10px;padding:12px 14px;margin:14px 0 20px;
+    font-size:0.85rem;color:var(--muted);
+  }
+  .settings-info strong{color:#fff}
+  .settings-section{
+    border-top:1px solid var(--border);padding-top:18px;margin-top:18px;
+  }
+  .settings-section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .settings-section h3{font-size:1rem;color:#fff;margin-bottom:4px;letter-spacing:-0.01em}
+  .settings-section .sub{color:var(--muted);font-size:0.82rem;margin-bottom:14px}
+  .price-row{display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center;margin-bottom:8px}
+  .price-row label{color:var(--text);font-size:0.9rem}
+  .price-row .hint{color:var(--muted);font-size:0.74rem;display:block;margin-top:2px}
+  .price-row input{
+    padding:10px 12px;border-radius:8px;background:#000;border:1px solid var(--border);
+    color:#fff;font-size:0.95rem;font-family:inherit;text-align:right;width:100%;
+  }
+  .price-row input:focus{outline:none;border-color:var(--green)}
+
+  .settings-actions{
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;
+    padding-top:20px;border-top:1px solid var(--border);
+  }
+  .settings-actions button{
+    flex:1;padding:13px;border-radius:8px;border:none;
+    font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;min-width:120px;
+  }
+  .settings-actions .save{background:var(--green);color:#000}
+  .settings-actions .reset{background:transparent;color:var(--danger);border:1px solid rgba(239,68,68,0.3)}
+  .settings-actions .cancel{background:transparent;color:#fff;border:1px solid var(--border)}
+
+  #settings-toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--green);color:#000;padding:12px 24px;border-radius:10px;
+    font-weight:700;opacity:0;transition:all .3s;pointer-events:none;z-index:200;
+    box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  }
+  #settings-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  /* PRINT — only the quote document shows, form hides */
+  @media print{
+    body{background:#fff !important;color:#000 !important;padding:0;margin:0}
+    body *{visibility:hidden}
+    #print-doc, #print-doc *{visibility:visible}
+    #print-doc{
+      position:absolute;left:0;top:0;width:100%;
+      padding:50px 60px;color:#000;background:#fff;
+    }
+    .no-print{display:none !important}
+  }
+
+  /* Quote document (visible on screen but styled differently for print) */
+  #print-doc{display:none}
+  .print-only{display:none}
+</style>
+</head>
+<body>
+
+<!-- =================================================================
+     PASSWORD GATE — change the password in the JS at the bottom.
+     This is light protection only (anyone with browser dev tools
+     can bypass). Don't put truly sensitive data here.
+     ================================================================= -->
+<div id="gate">
+  <div id="gate-box">
+    <h2>Detail by Dom</h2>
+    <p>Internal quote calculator. Enter password.</p>
+    <div id="gate-error">Wrong password</div>
+    <input type="password" id="gate-pw" placeholder="Password" autofocus />
+    <button onclick="checkPassword()">Open Calculator</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="head">
+    <div class="badge">Internal · Dom Only</div>
+    <h1>Quote Calculator</h1>
+    <p>Plug in details to get a fast ballpark price.</p>
+    <button class="settings-btn no-print" onclick="openSettings()">&#9881; Edit Prices</button>
+  </header>
+
+  <div class="panel">
+    <label style="color:var(--green)">Customer Info <span style="color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;font-size:0.78rem">(optional — for emailing/PDF)</span></label>
+    <input type="text" id="custName" placeholder="Customer name" />
+    <div class="row">
+      <input type="email" id="custEmail" placeholder="Customer email (optional)" />
+      <input type="tel" id="custPhone" placeholder="Customer phone (optional)" />
+    </div>
+    <input type="text" id="vehicleDesc" placeholder="Vehicle / job description (e.g., 2020 Toyota Tacoma)" />
+  </div>
+
+  <div class="panel">
+    <label for="service">Service Type</label>
+    <select id="service" onchange="updateService()">
+      <option value="expressWash">Express Wash</option>
+      <option value="interiorDetail">Interior Detail</option>
+      <option value="exteriorDetail">Exterior Detail</option>
+      <option value="fullDetail" selected>Full Detail</option>
+      <option value="ceramic">Ceramic Coating / Paint Protection</option>
+      <option value="porch">Porch / Patio Cleaning</option>
+      <option value="trashCan">Trash Can Cleaning</option>
+      <option value="otherHourly">Other Cleaning (hourly)</option>
+    </select>
+
+    <!-- VEHICLE INPUTS (shown for car-related services) -->
+    <div id="vehicle-inputs" class="toggle-group active">
+      <label for="size">Vehicle Size</label>
+      <select id="size">
+        <option value="compact">Compact (2-door, small sedan)</option>
+        <option value="sedan" selected>Sedan (mid-size)</option>
+        <option value="suv">SUV / Mid-size Truck</option>
+        <option value="largeSuv">Full-size SUV / Truck</option>
+        <option value="van">Van / Large Truck</option>
+      </select>
+
+      <label for="condition">Condition</label>
+      <select id="condition">
+        <option value="light">Light — recently cleaned</option>
+        <option value="normal" selected>Normal daily-driver</option>
+        <option value="heavy">Heavy — pet hair, stains, neglected</option>
+        <option value="extreme">Extreme — biohazard, severe</option>
+      </select>
+
+      <label>Add-ons</label>
+      <div class="check-grid">
+        <label class="check"><input type="checkbox" data-addon="engineBay" /><span>Engine Bay</span></label>
+        <label class="check"><input type="checkbox" data-addon="headlight" /><span>Headlight Restoration</span></label>
+        <label class="check"><input type="checkbox" data-addon="petHair" /><span>Heavy Pet Hair</span></label>
+        <label class="check"><input type="checkbox" data-addon="odor" /><span>Odor Removal</span></label>
+      </div>
+    </div>
+
+    <!-- PORCH / PATIO INPUTS -->
+    <div id="porch-inputs" class="toggle-group">
+      <label for="porchSize">Square Footage</label>
+      <input type="number" id="porchSize" min="0" value="200" placeholder="approximate sq ft" />
+
+      <label for="porchCondition">Condition</label>
+      <select id="porchCondition">
+        <option value="light">Light dust / sweep</option>
+        <option value="normal" selected>Normal grime</option>
+        <option value="heavy">Heavy stain / moss / mildew</option>
+      </select>
+    </div>
+
+    <!-- TRASH CAN INPUTS -->
+    <div id="trash-inputs" class="toggle-group">
+      <label for="canCount">Number of Trash Cans</label>
+      <input type="number" id="canCount" min="1" value="2" />
+
+      <label for="canCondition">Condition</label>
+      <select id="canCondition">
+        <option value="light">Light — recently emptied</option>
+        <option value="normal" selected>Normal</option>
+        <option value="heavy">Heavy — stuck-on residue, smell</option>
+      </select>
+    </div>
+
+    <!-- HOURLY INPUTS -->
+    <div id="hourly-inputs" class="toggle-group">
+      <label for="hours">Estimated Hours</label>
+      <input type="number" id="hours" min="0.5" step="0.5" value="2" />
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="travel">Travel Distance</label>
+        <select id="travel">
+          <option value="near" selected>Within 10 mi (free)</option>
+          <option value="mid">10–20 mi (+$20)</option>
+          <option value="far">20+ mi (+$40)</option>
+        </select>
+      </div>
+      <div>
+        <label for="rush">Timing</label>
+        <select id="rush">
+          <option value="standard" selected>Standard</option>
+          <option value="rush">Same-day rush (+25%)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="result-label">Recommended Quote</div>
+    <div class="result-amount" id="amount">$0</div>
+    <div class="result-range" id="range">Range: $0 – $0</div>
+    <div class="result-breakdown" id="breakdown"></div>
+    <div class="actions">
+      <button onclick="emailQuote()">Email to Customer</button>
+      <button class="secondary" onclick="downloadPDF()">Download as PDF</button>
+      <button class="secondary" onclick="copyQuote()">Copy text</button>
+    </div>
+    <div class="note">Numbers are a starting point — adjust up or down based on the job. Always confirm in person before locking in.</div>
+  </div>
+
+  <!-- PRINT DOCUMENT — only visible during print/PDF generation -->
+  <div id="print-doc">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:30px;border-bottom:3px solid #16A34A;padding-bottom:20px">
+      <div>
+        <div style="font-size:1.8rem;font-weight:900;letter-spacing:-0.02em;color:#16A34A;text-transform:uppercase">Detail by Dom</div>
+        <div style="font-size:0.85rem;color:#666;margin-top:4px">Premium Auto Detailing — North Fort Worth, TX</div>
+      </div>
+      <div style="text-align:right;font-size:0.85rem;color:#333">
+        <div><strong>817-422-6416</strong></div>
+        <div>hello@detailbydom.com</div>
+        <div id="quote-date" style="margin-top:6px;color:#666"></div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.4rem;color:#000;margin-bottom:20px">Quote Estimate</h2>
+
+    <div id="print-customer-block" style="margin-bottom:24px;padding:14px;background:#f5f5f5;border-radius:6px"></div>
+
+    <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
+      <thead>
+        <tr style="border-bottom:2px solid #333">
+          <th style="text-align:left;padding:10px 0;color:#000">Item</th>
+          <th style="text-align:right;padding:10px 0;color:#000">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="print-breakdown-body"></tbody>
+    </table>
+
+    <div style="border-top:3px solid #16A34A;padding-top:20px;display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:1.1rem;color:#000;font-weight:700">RECOMMENDED QUOTE</div>
+      <div id="print-amount" style="font-size:2.2rem;color:#16A34A;font-weight:900">$0</div>
+    </div>
+    <div id="print-range" style="text-align:right;font-size:0.9rem;color:#666;margin-top:4px"></div>
+
+    <div style="margin-top:40px;padding:18px;background:#f5f5f5;border-radius:6px;font-size:0.85rem;color:#333;line-height:1.5">
+      <strong>Notes:</strong> This is a good-faith estimate. Final price may adjust based on actual condition once Dom inspects in person. Quote valid for 14 days. Mobile detailing — Dom comes to you.
+    </div>
+
+    <div style="margin-top:50px;text-align:center;font-size:0.8rem;color:#888;border-top:1px solid #ddd;padding-top:20px">
+      Thanks for choosing Detail by Dom · 817-422-6416 · facebook.com/detailbydom
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Tap &#9881; Edit Prices at the top to change rates anytime. Saves to this browser/device only.
+  </div>
+
+</div>
+
+<!-- ====================================================================
+     SETTINGS OVERLAY — edit all prices in-page
+     ==================================================================== -->
+<div id="settings-overlay" class="hidden">
+  <div class="settings-modal">
+    <div class="settings-header">
+      <h2>Edit Prices</h2>
+      <button class="settings-close" onclick="closeSettings()">&times;</button>
+    </div>
+    <div class="settings-info">
+      <strong>Heads up:</strong> Prices save in this browser only. If you use both your phone and laptop, set them on each device once. After saving, the calculator updates immediately.
+    </div>
+
+    <div class="settings-section">
+      <h3>Base Prices</h3>
+      <p class="sub">Starting price for a sedan in normal condition. Multipliers below adjust automatically.</p>
+      <div class="price-row"><div><label>Express Wash</label><span class="hint">Quick exterior + interior wipe</span></div><input type="number" id="p-expressWash" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Interior Detail</label><span class="hint">Vacuum, shampoo, leather, dash</span></div><input type="number" id="p-interiorDetail" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Exterior Detail</label><span class="hint">Foam wash, clay bar, wax</span></div><input type="number" id="p-exteriorDetail" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Full Detail</label><span class="hint">Interior + Exterior + engine</span></div><input type="number" id="p-fullDetail" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Ceramic Coating / Paint Protection</label><span class="hint">Long-term protection</span></div><input type="number" id="p-ceramic" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Porch / Patio (per sq ft)</label><span class="hint">Rate × sq footage</span></div><input type="number" id="p-porch" min="0" step="0.05" /></div>
+      <div class="price-row"><div><label>Trash Can (per can)</label><span class="hint">Per can cleaned</span></div><input type="number" id="p-trashCan" min="0" step="1" /></div>
+      <div class="price-row"><div><label>Other Cleaning (per hour)</label><span class="hint">Hourly rate for misc work</span></div><input type="number" id="p-otherHourly" min="0" step="1" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Vehicle Size Multipliers</h3>
+      <p class="sub">1.00 = sedan price. Multiplies base.</p>
+      <div class="price-row"><label>Compact</label><input type="number" id="s-compact" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Sedan</label><input type="number" id="s-sedan" min="0" step="0.05" /></div>
+      <div class="price-row"><label>SUV / Mid Truck</label><input type="number" id="s-suv" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Full-size SUV / Truck</label><input type="number" id="s-largeSuv" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Van / Large Truck</label><input type="number" id="s-van" min="0" step="0.05" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Vehicle Condition Multipliers</h3>
+      <p class="sub">1.00 = normal daily-driver.</p>
+      <div class="price-row"><label>Light (recently cleaned)</label><input type="number" id="c-light" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Normal</label><input type="number" id="c-normal" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Heavy (pet hair, stains)</label><input type="number" id="c-heavy" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Extreme (biohazard, severe)</label><input type="number" id="c-extreme" min="0" step="0.05" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Porch Condition</h3>
+      <div class="price-row"><label>Light dust</label><input type="number" id="pc-light" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Normal grime</label><input type="number" id="pc-normal" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Heavy stain / mildew</label><input type="number" id="pc-heavy" min="0" step="0.05" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Trash Can Condition</h3>
+      <div class="price-row"><label>Light</label><input type="number" id="tc-light" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Normal</label><input type="number" id="tc-normal" min="0" step="0.05" /></div>
+      <div class="price-row"><label>Heavy</label><input type="number" id="tc-heavy" min="0" step="0.05" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Add-on Prices</h3>
+      <p class="sub">Flat fees added to the quote when selected.</p>
+      <div class="price-row"><label>Engine Bay</label><input type="number" id="a-engineBay" min="0" step="1" /></div>
+      <div class="price-row"><label>Headlight Restoration</label><input type="number" id="a-headlight" min="0" step="1" /></div>
+      <div class="price-row"><label>Heavy Pet Hair</label><input type="number" id="a-petHair" min="0" step="1" /></div>
+      <div class="price-row"><label>Odor Removal</label><input type="number" id="a-odor" min="0" step="1" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Travel Surcharges</h3>
+      <div class="price-row"><label>Within 10 miles</label><input type="number" id="t-near" min="0" step="1" /></div>
+      <div class="price-row"><label>10–20 miles</label><input type="number" id="t-mid" min="0" step="1" /></div>
+      <div class="price-row"><label>20+ miles</label><input type="number" id="t-far" min="0" step="1" /></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Other Settings</h3>
+      <div class="price-row"><div><label>Same-day rush multiplier</label><span class="hint">1.25 = +25%</span></div><input type="number" id="m-rush" min="1" step="0.05" /></div>
+      <div class="price-row"><div><label>Range spread (low–high)</label><span class="hint">0.12 = ±12%</span></div><input type="number" id="m-spread" min="0" step="0.01" /></div>
+    </div>
+
+    <div class="settings-actions">
+      <button class="cancel" onclick="closeSettings()">Cancel</button>
+      <button class="reset" onclick="resetSettings()">Reset to Defaults</button>
+      <button class="save" onclick="saveSettings()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="settings-toast">Saved!</div>
+
+<script>
+  /* ====================================================================
+     EDIT THESE PRICES TO MATCH WHAT DOM ACTUALLY CHARGES.
+     All numbers in USD.
+     ==================================================================== */
+
+  // Light security — change this password and tell only Dom + Ashley
+  const PASSWORD = "detailbydom2026";
+
+  // ========================================================================
+  // DEFAULT prices. The calculator first checks localStorage (set via
+  // quote-settings.html) and falls back to these defaults.
+  // ========================================================================
+  const DEFAULTS = {
+    prices: { expressWash:40, interiorDetail:130, exteriorDetail:140, fullDetail:230, ceramic:550, porch:0.35, trashCan:18, otherHourly:60 },
+    sizeMult: { compact:0.90, sedan:1.00, suv:1.25, largeSuv:1.45, van:1.65 },
+    condMult: { light:0.90, normal:1.00, heavy:1.35, extreme:1.70 },
+    porchCondMult: { light:0.85, normal:1.00, heavy:1.40 },
+    canCondMult: { light:0.85, normal:1.00, heavy:1.30 },
+    addons: { engineBay:30, headlight:60, petHair:40, odor:35 },
+    travel: { near:0, mid:20, far:40 },
+    rushMult: 1.25,
+    rangeSpread: 0.12,
+  };
+
+  // Load saved config if present, otherwise use defaults
+  function loadConfig(){
+    try {
+      const stored = localStorage.getItem('domDetailPricing');
+      return stored ? JSON.parse(stored) : DEFAULTS;
+    } catch(e){ return DEFAULTS; }
+  }
+
+  let CONFIG = loadConfig();
+  let PRICES = CONFIG.prices;
+  let SIZE_MULT = CONFIG.sizeMult;
+  let COND_MULT = CONFIG.condMult;
+  let PORCH_COND_MULT = CONFIG.porchCondMult;
+  let CAN_COND_MULT = CONFIG.canCondMult;
+  let ADDONS = CONFIG.addons;
+  let TRAVEL = CONFIG.travel;
+  let RUSH_MULT = CONFIG.rushMult;
+  let RANGE_SPREAD = CONFIG.rangeSpread;
+
+  // Auto-reload if settings change in another tab
+  window.addEventListener('storage', e => {
+    if(e.key === 'domDetailPricing'){
+      CONFIG = loadConfig();
+      PRICES = CONFIG.prices; SIZE_MULT = CONFIG.sizeMult; COND_MULT = CONFIG.condMult;
+      PORCH_COND_MULT = CONFIG.porchCondMult; CAN_COND_MULT = CONFIG.canCondMult;
+      ADDONS = CONFIG.addons; TRAVEL = CONFIG.travel;
+      RUSH_MULT = CONFIG.rushMult; RANGE_SPREAD = CONFIG.rangeSpread;
+      calc();
+    }
+  });
+
+  /* ====================================================================
+     LOGIC — usually no need to edit below
+     ==================================================================== */
+
+  // Password gate
+  function checkPassword(){
+    const pw = document.getElementById('gate-pw').value;
+    if(pw === PASSWORD){
+      document.getElementById('gate').classList.add('hidden');
+      sessionStorage.setItem('dom-cal-auth','1');
+    } else {
+      document.getElementById('gate-error').style.display = 'block';
+    }
+  }
+  document.getElementById('gate-pw').addEventListener('keydown', e => {
+    if(e.key === 'Enter') checkPassword();
+  });
+  if(sessionStorage.getItem('dom-cal-auth') === '1'){
+    document.getElementById('gate').classList.add('hidden');
+  }
+
+  // Service switcher
+  const SERVICE_GROUPS = {
+    expressWash:    'vehicle-inputs',
+    interiorDetail: 'vehicle-inputs',
+    exteriorDetail: 'vehicle-inputs',
+    fullDetail:     'vehicle-inputs',
+    ceramic:        'vehicle-inputs',
+    porch:          'porch-inputs',
+    trashCan:       'trash-inputs',
+    otherHourly:    'hourly-inputs',
+  };
+
+  function updateService(){
+    const svc = document.getElementById('service').value;
+    document.querySelectorAll('.toggle-group').forEach(el => el.classList.remove('active'));
+    document.getElementById(SERVICE_GROUPS[svc]).classList.add('active');
+    calc();
+  }
+
+  function calc(){
+    const svc = document.getElementById('service').value;
+    const travelKey = document.getElementById('travel').value;
+    const rushKey = document.getElementById('rush').value;
+    const breakdown = [];
+
+    let base = 0, multiplied = 0;
+
+    if(['expressWash','interiorDetail','exteriorDetail','fullDetail','ceramic'].includes(svc)){
+      const sizeKey = document.getElementById('size').value;
+      const condKey = document.getElementById('condition').value;
+      base = PRICES[svc];
+      const sizeM = SIZE_MULT[sizeKey];
+      const condM = COND_MULT[condKey];
+      multiplied = base * sizeM * condM;
+      breakdown.push(['Base price (' + svc + ')', '$' + base.toFixed(0)]);
+      breakdown.push(['Size adjust (×' + sizeM.toFixed(2) + ')', '$' + (base * sizeM - base).toFixed(0)]);
+      breakdown.push(['Condition adjust (×' + condM.toFixed(2) + ')', '$' + (multiplied - base * sizeM).toFixed(0)]);
+
+      // add-ons
+      let addonTotal = 0;
+      document.querySelectorAll('[data-addon]:checked').forEach(cb => {
+        const a = cb.dataset.addon;
+        addonTotal += ADDONS[a];
+        breakdown.push(['Add-on: ' + a, '$' + ADDONS[a]]);
+      });
+      multiplied += addonTotal;
+
+    } else if(svc === 'porch'){
+      const sqft = parseFloat(document.getElementById('porchSize').value) || 0;
+      const cond = document.getElementById('porchCondition').value;
+      const m = PORCH_COND_MULT[cond];
+      base = PRICES.porch * sqft;
+      multiplied = base * m;
+      breakdown.push(['Base ($' + PRICES.porch + '/sqft × ' + sqft + ' sqft)', '$' + base.toFixed(0)]);
+      breakdown.push(['Condition adjust (×' + m.toFixed(2) + ')', '$' + (multiplied - base).toFixed(0)]);
+
+    } else if(svc === 'trashCan'){
+      const cans = parseInt(document.getElementById('canCount').value) || 1;
+      const cond = document.getElementById('canCondition').value;
+      const m = CAN_COND_MULT[cond];
+      base = PRICES.trashCan * cans;
+      multiplied = base * m;
+      breakdown.push(['Base ($' + PRICES.trashCan + ' × ' + cans + ' cans)', '$' + base.toFixed(0)]);
+      breakdown.push(['Condition adjust (×' + m.toFixed(2) + ')', '$' + (multiplied - base).toFixed(0)]);
+
+    } else if(svc === 'otherHourly'){
+      const hours = parseFloat(document.getElementById('hours').value) || 1;
+      base = PRICES.otherHourly * hours;
+      multiplied = base;
+      breakdown.push(['Hourly ($' + PRICES.otherHourly + '/hr × ' + hours + ' hr)', '$' + base.toFixed(0)]);
+    }
+
+    // travel
+    const travelFee = TRAVEL[travelKey];
+    if(travelFee > 0){
+      multiplied += travelFee;
+      breakdown.push(['Travel surcharge', '$' + travelFee]);
+    }
+
+    // rush
+    if(rushKey === 'rush'){
+      const rushAdd = multiplied * (RUSH_MULT - 1);
+      multiplied *= RUSH_MULT;
+      breakdown.push(['Same-day rush (+25%)', '$' + rushAdd.toFixed(0)]);
+    }
+
+    const quote = Math.round(multiplied);
+    const low = Math.round(quote * (1 - RANGE_SPREAD));
+    const high = Math.round(quote * (1 + RANGE_SPREAD));
+
+    document.getElementById('amount').textContent = '$' + quote;
+    document.getElementById('range').textContent = 'Range: $' + low + ' – $' + high;
+
+    // build breakdown HTML
+    const bdHtml = breakdown.map(([k,v]) =>
+      '<div class="line"><span>' + k + '</span><span>' + v + '</span></div>'
+    ).join('') + '<div class="line total"><span>Recommended quote</span><span>$' + quote + '</span></div>';
+    document.getElementById('breakdown').innerHTML = bdHtml;
+  }
+
+  function buildQuoteText(){
+    const svc = document.getElementById('service').selectedOptions[0].textContent;
+    const amount = document.getElementById('amount').textContent;
+    const range = document.getElementById('range').textContent;
+    const custName = document.getElementById('custName').value || '';
+    const vehicle = document.getElementById('vehicleDesc').value || '';
+    const greeting = custName ? `Hi ${custName},` : 'Hi,';
+    const vehicleLine = vehicle ? `\nFor: ${vehicle}` : '';
+    return (
+      `${greeting}\n\n` +
+      `Here's your quote for ${svc}:${vehicleLine}\n\n` +
+      `Recommended quote: ${amount}\n` +
+      `${range}\n\n` +
+      `This is a good-faith estimate. Final price may adjust based on actual condition once I inspect in person. Quote valid for 14 days.\n\n` +
+      `Questions? Reply to this email or call/text 817-422-6416.\n\n` +
+      `Thanks,\n` +
+      `Dom — Detail by Dom\n` +
+      `Premium Auto Detailing | North Fort Worth`
+    );
+  }
+
+  function copyQuote(){
+    const text = buildQuoteText();
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Copied to clipboard:\n\n' + text);
+    });
+  }
+
+  function emailQuote(){
+    const custEmail = document.getElementById('custEmail').value;
+    const custName = document.getElementById('custName').value || 'Customer';
+    const svc = document.getElementById('service').selectedOptions[0].textContent;
+    const subject = `Detail by Dom — Quote for ${svc}`;
+    const body = buildQuoteText();
+    if(!custEmail){
+      if(!confirm('No customer email entered. Open your mail app anyway? (You can paste their address in the To field.)')) return;
+    }
+    window.location.href = `mailto:${custEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function downloadPDF(){
+    // Populate the print-only document with current values
+    const svc = document.getElementById('service').selectedOptions[0].textContent;
+    const custName = document.getElementById('custName').value;
+    const custEmail = document.getElementById('custEmail').value;
+    const custPhone = document.getElementById('custPhone').value;
+    const vehicle = document.getElementById('vehicleDesc').value;
+
+    // Customer info block
+    let custBlock = '';
+    if(custName || custEmail || custPhone || vehicle){
+      custBlock = '<div style="font-weight:700;margin-bottom:8px;color:#000">Customer:</div>';
+      if(custName) custBlock += '<div>' + custName + '</div>';
+      if(custEmail) custBlock += '<div>' + custEmail + '</div>';
+      if(custPhone) custBlock += '<div>' + custPhone + '</div>';
+      if(vehicle) custBlock += '<div style="margin-top:8px;color:#555"><em>For: ' + vehicle + '</em></div>';
+      custBlock += '<div style="margin-top:8px;font-weight:700;color:#000">Service: ' + svc + '</div>';
+    } else {
+      custBlock = '<div style="font-weight:700;color:#000">Service: ' + svc + '</div>';
+    }
+    document.getElementById('print-customer-block').innerHTML = custBlock;
+
+    // Date
+    const today = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    document.getElementById('quote-date').textContent = today;
+
+    // Copy breakdown into table
+    const bdLines = document.querySelectorAll('#breakdown .line');
+    let tableRows = '';
+    bdLines.forEach(line => {
+      const isTotal = line.classList.contains('total');
+      const cells = line.querySelectorAll('span');
+      const label = cells[0].textContent;
+      const value = cells[1].textContent;
+      if(isTotal) return; // skip the total — we render it separately below
+      tableRows += `<tr style="border-bottom:1px solid #eee"><td style="padding:8px 0;color:#333">${label}</td><td style="padding:8px 0;text-align:right;color:#000">${value}</td></tr>`;
+    });
+    document.getElementById('print-breakdown-body').innerHTML = tableRows;
+
+    // Amount + range
+    document.getElementById('print-amount').textContent = document.getElementById('amount').textContent;
+    document.getElementById('print-range').textContent = document.getElementById('range').textContent;
+
+    // Print
+    window.print();
+  }
+
+  // Recalc on any input change
+  document.addEventListener('input', calc);
+  document.addEventListener('change', calc);
+  calc();
+
+  // ====================================================================
+  // SETTINGS PANEL
+  // ====================================================================
+  function openSettings(){
+    loadSettingsValues();
+    document.getElementById('settings-overlay').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSettings(){
+    document.getElementById('settings-overlay').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function loadSettingsValues(){
+    const cfg = loadConfig();
+    Object.keys(DEFAULTS.prices).forEach(k => document.getElementById('p-'+k).value = (cfg.prices?.[k] ?? DEFAULTS.prices[k]));
+    Object.keys(DEFAULTS.sizeMult).forEach(k => document.getElementById('s-'+k).value = (cfg.sizeMult?.[k] ?? DEFAULTS.sizeMult[k]));
+    Object.keys(DEFAULTS.condMult).forEach(k => document.getElementById('c-'+k).value = (cfg.condMult?.[k] ?? DEFAULTS.condMult[k]));
+    Object.keys(DEFAULTS.porchCondMult).forEach(k => document.getElementById('pc-'+k).value = (cfg.porchCondMult?.[k] ?? DEFAULTS.porchCondMult[k]));
+    Object.keys(DEFAULTS.canCondMult).forEach(k => document.getElementById('tc-'+k).value = (cfg.canCondMult?.[k] ?? DEFAULTS.canCondMult[k]));
+    Object.keys(DEFAULTS.addons).forEach(k => document.getElementById('a-'+k).value = (cfg.addons?.[k] ?? DEFAULTS.addons[k]));
+    Object.keys(DEFAULTS.travel).forEach(k => document.getElementById('t-'+k).value = (cfg.travel?.[k] ?? DEFAULTS.travel[k]));
+    document.getElementById('m-rush').value = cfg.rushMult ?? DEFAULTS.rushMult;
+    document.getElementById('m-spread').value = cfg.rangeSpread ?? DEFAULTS.rangeSpread;
+  }
+  function collectSettings(){
+    const v = key => parseFloat(document.getElementById(key).value);
+    return {
+      prices: Object.fromEntries(Object.keys(DEFAULTS.prices).map(k => [k, v('p-'+k)])),
+      sizeMult: Object.fromEntries(Object.keys(DEFAULTS.sizeMult).map(k => [k, v('s-'+k)])),
+      condMult: Object.fromEntries(Object.keys(DEFAULTS.condMult).map(k => [k, v('c-'+k)])),
+      porchCondMult: Object.fromEntries(Object.keys(DEFAULTS.porchCondMult).map(k => [k, v('pc-'+k)])),
+      canCondMult: Object.fromEntries(Object.keys(DEFAULTS.canCondMult).map(k => [k, v('tc-'+k)])),
+      addons: Object.fromEntries(Object.keys(DEFAULTS.addons).map(k => [k, v('a-'+k)])),
+      travel: Object.fromEntries(Object.keys(DEFAULTS.travel).map(k => [k, v('t-'+k)])),
+      rushMult: v('m-rush'),
+      rangeSpread: v('m-spread'),
+    };
+  }
+  function saveSettings(){
+    const cfg = collectSettings();
+    localStorage.setItem('domDetailPricing', JSON.stringify(cfg));
+    // refresh in-memory config + recalc
+    CONFIG = cfg;
+    PRICES = CONFIG.prices; SIZE_MULT = CONFIG.sizeMult; COND_MULT = CONFIG.condMult;
+    PORCH_COND_MULT = CONFIG.porchCondMult; CAN_COND_MULT = CONFIG.canCondMult;
+    ADDONS = CONFIG.addons; TRAVEL = CONFIG.travel;
+    RUSH_MULT = CONFIG.rushMult; RANGE_SPREAD = CONFIG.rangeSpread;
+    calc();
+    showToast('Saved!');
+    setTimeout(closeSettings, 700);
+  }
+  function resetSettings(){
+    if(!confirm('Reset all prices to defaults? Your custom values will be lost.')) return;
+    localStorage.removeItem('domDetailPricing');
+    loadSettingsValues();
+    showToast('Reset to defaults');
+  }
+  function showToast(msg){
+    const t = document.getElementById('settings-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  // ESC closes settings
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && !document.getElementById('settings-overlay').classList.contains('hidden')){
+      closeSettings();
+    }
+  });
+</script>
+
+</body>
+</html>

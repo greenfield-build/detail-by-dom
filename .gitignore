@@ -1,0 +1,13 @@
+# Internal/private — do not deploy
+PROJECT_SHEET.md
+DOM-QUESTIONS.md
+POST-APPROVAL-TODO.md
+remove-bg.py
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor noise
+*.swp
+node_modules/
